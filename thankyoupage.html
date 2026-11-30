@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>Thank You | Digital Marketing UAE</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#35334b 0,transparent 48%),#10131d;color:#f7f5ef;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}.card{width:min(100%,650px);padding:clamp(30px,6vw,58px);text-align:center;border:1px solid #d9b66d66;border-radius:26px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:0 28px 90px #0008}.check{width:68px;height:68px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;background:#d9b66d;color:#171717;font-size:32px;font-weight:900}.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#d9b66d;font-weight:800}.card h1{font-size:clamp(38px,7vw,58px);letter-spacing:-.05em;margin:16px 0}.card p{color:#b8bdc9;line-height:1.8;margin:0 auto 28px;max-width:470px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.actions a{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;padding:15px 22px;border-radius:12px;font-weight:800;font-size:14px;transition:transform .2s,filter .2s}.actions a:hover{transform:translateY(-3px);filter:brightness(1.08)}.primary{background:#d9b66d;color:#171717}.secondary{border:1px solid #d9b66d;color:#f7f5ef}.small{font-size:12px;color:#858d9e;margin-top:24px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="check" aria-hidden="true">✓</div>
+    <div class="eyebrow">Digital Marketing UAE</div>
+    <h1>Thank you.</h1>
+    <p>Your request has been received. Our team will review your details and contact you soon. If you'd like, you can message us directly on WhatsApp.</p>
+    <div class="actions">
+      <!-- Replace the number with your WhatsApp number in international format, without + or spaces. -->
+      <a class="primary" id="whatsappLink" href="https://wa.me/971000000000" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+      <!-- Change index.html if your main website uses a different homepage filename. -->
+      <a class="secondary" href="index.html">Visit Website</a>
+    </div>
+    <div class="small">Digital Marketing UAE · Thank you for getting in touch.</div>
+  </main>
+  <script>
+    // Optional: replace this number with your real WhatsApp number (country code + number, digits only).
+    const whatsappNumber = '971000000000';
+    const whatsappMessage = 'Hello Digital Marketing UAE, I have submitted the enquiry form and would like to confirm my request.';
+    document.getElementById('whatsappLink').href = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(whatsappMessage);
+  </script>
+</body>
+</html>
