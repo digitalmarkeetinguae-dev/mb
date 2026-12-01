@@ -2,58 +2,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZ24RN9F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thank You | Digital Marketing UAE</title>
+<meta name="theme-color" content="#10131d">
+<title>Free Marketing Consultation | Digital Marketing UAE</title>
+
 <style>
+:root{
+  --bg:#10131d;
+  --text:#f7f5ef;
+  --muted:#a9afbd;
+  --gold:#d9b66d;
+  --line:#343b4c;
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-margin:0;min-height:100vh;padding:24px;
-display:grid;place-items:center;
-background:radial-gradient(ellipse at 50% 0,#35334b,transparent 48%),#10131d;
-color:#f7f5ef;font-family:Arial,sans-serif
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 80% 10%,#313149,transparent 38%),
+    radial-gradient(ellipse at 0 90%,#29283a,transparent 40%),
+    var(--bg);
 }
-.card{
-width:min(100%,650px);padding:55px 30px;text-align:center;
-border:1px solid #d9b66d66;border-radius:25px;
-background:#ffffff0c;box-shadow:0 28px 90px #0008
+.wrap{
+  width:min(1100px,100%);
+  min-height:100vh;
+  margin:auto;
+  padding:45px 28px;
+  display:grid;
+  grid-template-columns:1fr 0.9fr;
+  gap:55px;
+  align-items:center;
 }
-.check{
-width:68px;height:68px;margin:0 auto 24px;
-border-radius:50%;display:grid;place-items:center;
-background:#d9b66d;color:#171717;font-size:32px;font-weight:bold
+.intro .eyebrow{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
 }
-.gold{color:#d9b66d;font-weight:bold;letter-spacing:3px;font-size:12px}
-h1{font-size:55px;margin:18px 0}
-p{color:#b8bdc9;line-height:1.8;margin-bottom:28px}
-a{
-display:inline-block;text-decoration:none;padding:15px 22px;
-border-radius:10px;font-weight:bold;margin:5px
+.intro h1{
+  font-size:clamp(45px,6vw,75px);
+  line-height:1.02;
+  letter-spacing:-4px;
+  margin:22px 0;
 }
-.primary{background:#d9b66d;color:#171717}
-.secondary{border:1px solid #d9b66d;color:white}
-.small{font-size:12px;color:#858d9e;margin-top:24px}
+.intro h1 span{color:var(--gold)}
+.intro p{
+  max-width:470px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:16px;
+}
+.features{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:30px;
+  font-size:13px;
+}
+.features span:before{
+  content:"✦";
+  color:var(--gold);
+  margin-right:7px;
+}
+.top-book{
+  display:inline-block;
+  padding:15px 25px;
+  background:var(--gold);
+  color:#171717;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:900;
+  border-radius:10px;
+  margin-bottom:35px;
+  transition:.3s;
+}
+.top-book:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #d9b66d44;
+}
+.form-card{
+  padding:clamp(25px,4vw,40px);
+  border:1px solid #d9b66d66;
+  border-radius:25px;
+  background:linear-gradient(145deg,#ffffff12,#ffffff04);
+  box-shadow:0 28px 90px #0008;
+  backdrop-filter:blur(18px);
+}
+.form-card h2{
+  font-size:27px;
+  margin:0 0 10px;
+}
+.form-card>p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+label{
+  display:block;
+  font-size:12px;
+  margin:17px 0 8px;
+  color:#d8dbe2;
+}
+input,select,textarea{
+  width:100%;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#111622;
+  color:white;
+  font:inherit;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #d9b66d22;
+}
+textarea{
+  min-height:95px;
+  resize:vertical;
+}
+.get-seat{
+  width:100%;
+  padding:17px;
+  margin-top:25px;
+  background:var(--gold);
+  color:#171717;
+  border:0;
+  border-radius:11px;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.3s;
+}
+.get-seat:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px #d9b66d44;
+}
+.note{
+  font-size:11px;
+  color:#8e96a7;
+  line-height:1.7;
+  margin-top:15px;
+}
+.enquire{
+  position:fixed;
+  left:24px;
+  bottom:24px;
+  z-index:10;
+  padding:16px 25px;
+  background:var(--gold);
+  color:#171717;
+  text-decoration:none;
+  font-weight:900;
+  font-size:13px;
+  border-radius:50px;
+  box-shadow:0 8px 30px #0008;
+  transition:.3s;
+}
+.enquire:hover{transform:translateY(-5px)}
+@media(max-width:760px){
+  .wrap{
+    grid-template-columns:1fr;
+    gap:30px;
+    padding:35px 20px 100px;
+  }
+  .intro h1{font-size:49px}
+  .enquire{left:17px;bottom:17px}
+}
 </style>
 </head>
+
 <body>
 
-<main class="card">
-<div class="check">✓</div>
-<div class="gold">DIGITAL MARKETING UAE</div>
-<h1>Thank you.</h1>
-<p>Your request has been received. Our team will review your details and contact you soon.</p>
+<main class="wrap">
 
-<a class="primary" id="whatsappLink" href="#" target="_blank" rel="noopener">Confirm on WhatsApp</a>
-<a class="secondary" href="index.html">Visit Website</a>
+<section class="intro">
 
-<div class="small">Digital Marketing UAE · Thank you for getting in touch.</div>
+<a href="#leadForm" class="top-book">
+BOOK A CONSULTATION →
+</a>
+
+<div class="eyebrow">DIGITAL MARKETING UAE</div>
+
+<h1>
+Make your brand
+<span>impossible</span>
+to ignore.
+</h1>
+
+<p>
+Tell us what your business needs. Our team will review
+your request and help you plan the next step for growth
+in the UAE market.
+</p>
+
+<div class="features">
+<span>Strategy-led growth</span>
+<span>UAE market focus</span>
+<span>Clear next steps</span>
+</div>
+
+</section>
+
+<section class="form-card" id="leadForm">
+
+<h2>Let's talk about your goals.</h2>
+<p>Complete the short form and secure your consultation.</p>
+
+
+<!-- FORM START -->
+<section class="form-card" id="leadForm">
+
+  <h2>Let's talk about your goals.</h2>
+  <p>Complete the short form and secure your consultation.</p>
+
+  <form id="marketingForm">
+
+    <label for="name">Your Name *</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="Full name"
+      autocomplete="name"
+      required
+    >
+
+    <label for="email">Email Address *</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="you@company.com"
+      autocomplete="email"
+      required
+    >
+
+    <label for="phone">WhatsApp / Phone *</label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      placeholder="+971 ..."
+      autocomplete="tel"
+      required
+    >
+
+    <label for="service">What do you need? *</label>
+    <select id="service" name="service" required>
+      <option value="" disabled selected>Select a service</option>
+      <option value="SEO">SEO</option>
+      <option value="Social Media Marketing">Social Media Marketing</option>
+      <option value="Paid Advertising">Paid Advertising</option>
+      <option value="Website Design & Development">Website Design & Development</option>
+      <option value="Content & Video">Content & Video</option>
+      <option value="Complete Digital Marketing">Complete Digital Marketing</option>
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+
+    <label for="message">Tell us about your project (Optional)</label>
+    <textarea
+      id="message"
+      name="message"
+      placeholder="Your goals, business, or questions..."
+    ></textarea>
+
+    <button type="submit" class="get-seat">
+      GET SEAT →
+    </button>
+
+    <div class="error" id="formError" role="alert" style="display:none">
+      Please complete all required fields correctly.
+    </div>
+
+    <p class="note">
+      By submitting, you agree that Digital Marketing UAE may contact you about your request.
+    </p>
+
+  </form>
+</section>
+
 </main>
 
+<!-- FLOATING ENQUIRE BUTTON -->
+<a href="#leadForm" class="enquire">
+  ✦ ENQUIRE
+</a>
+
+<!-- THANK YOU PAGE REDIRECT -->
 <script>
-const whatsappNumber = '971000000000';
-const message = 'Hello Digital Marketing UAE, I have submitted the enquiry form.';
-document.getElementById('whatsappLink').href =
-'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
+document.getElementById("marketingForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!this.reportValidity()) {
+    document.getElementById("formError").style.display = "block";
+    return;
+  }
+
+  document.getElementById("formError").style.display = "none";
+
+  window.location.href = "thankyoupage.html";
+});
 </script>
 
 </body>
