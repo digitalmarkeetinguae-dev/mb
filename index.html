@@ -331,7 +331,7 @@ try{if(localStorage.getItem('lang')==='ar')setLang('ar')}catch(x){}
 
 (function(){var s=document.querySelector('.orbwrap .stars');if(!s)return;for(var i=0;i<70;i++){var e=document.createElement('span'),z=Math.random()*2+1;e.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(-Math.random()*3)+'s';s.appendChild(e)}})();
 /* ===== LANDING + THANK-YOU FLOW ===== */
-var FORM_ENDPOINT=''; /* optional: https://formsubmit.co/ajax/digital.markeeting.uae@gmail.com (works on your own domain) */
+var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbzvn-xCHVdtN76FLzXs3fb_nq9g0z2H7_CxPr5x-2_Trt6lDVWAM53lRf6S1d2eJQ-41Q/exec'; /* optional: https://formsubmit.co/ajax/digital.markeeting.uae@gmail.com (works on your own domain) */
 var V={site:document.getElementById('site'),landing:document.getElementById('landing'),thanks:document.getElementById('thanks')},tmr=null,lead={};
 function wa(t){return 'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(t)}
 function mail(sub,body){return 'mailto:'+CFG.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
@@ -349,8 +349,29 @@ document.getElementById('lf').addEventListener('submit',function(e){e.preventDef
  lead={service:v('ls'),name:v('ln'),contact:v('lc'),email:v('le'),whatsapp:v('lw')};
  var pok=function(x){var d=x.replace(/\D/g,'').length;return d>=7&&d<=15&&/^[+0-9 ()\-.]+$/.test(x)};var msg=!lead.service?'Please select a service.':!lead.name?'Please enter your name.':(lead.contact&&!pok(lead.contact))?'Contact number looks wrong. Use digits only, e.g. +971 50 000 0000.':!em.test(lead.email)?'Please enter a valid email, e.g. you@gmail.com.':!pok(lead.whatsapp)?'WhatsApp number looks wrong. Use digits only, e.g. 00923176512946.':'';var bad=!!msg;
  var er=document.getElementById('lerr');er.textContent=msg;er.hidden=!bad;if(bad)return;
- if(FORM_ENDPOINT){try{fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(lead)})}catch(x){}}
- this.reset();location.hash='#thank-you'});
-</script>
+if (!FORM_ENDPOINT) {
+  er.textContent = "Google Sheets connection is missing.";
+  er.hidden = false;
+  return;
+}
+
+fetch(FORM_ENDPOINT, {
+  method: "POST",
+  mode: "no-cors",
+  headers: {
+    "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify(lead)
+})
+.then(function () {
+  document.getElementById("lf").reset();
+  location.hash = "#thank-you";
+})
+.catch(function (error) {
+  er.textContent = "Submission failed. Please try again.";
+  er.hidden = false;
+  console.error(error);
+});
+});</script>
 </body>
 </html>
