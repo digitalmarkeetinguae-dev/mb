@@ -213,14 +213,6 @@ in the UAE market.
 
 <h2>Let's talk about your goals.</h2>
 <p>Complete the short form and secure your consultation.</p>
-
-
-<!-- FORM START -->
-<section class="form-card" id="leadForm">
-
-  <h2>Let's talk about your goals.</h2>
-  <p>Complete the short form and secure your consultation.</p>
-
   <form id="marketingForm">
 
     <label for="name">Your Name *</label>
@@ -293,22 +285,55 @@ in the UAE market.
 <a href="#leadForm" class="enquire">
   ✦ ENQUIRE
 </a>
-
 <!-- THANK YOU PAGE REDIRECT -->
 <script>
-document.getElementById("marketingForm").addEventListener("submit", function(event) {
+
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzvn-xCHVdtN76FLzXs3fb_nq9g0z2H7_CxPr5x-2_Trt6lDVWAM53lRf6S1d2eJQ-41Q/exec";
+
+document.getElementById("marketingForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  if (!this.reportValidity()) {
-    document.getElementById("formError").style.display = "block";
-    return;
+  const form = this;
+  const error = document.getElementById("formError");
+
+  if (!form.reportValidity()) return;
+
+  error.style.display = "none";
+
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "SENDING...";
+
+  const lead = {
+    name: form.elements["name"].value,
+    email: form.elements["email"].value,
+    phone: form.elements["phone"].value,
+    service: form.elements["service"].value,
+    message: form.elements["message"].value,
+    landing_page: window.location.href,
+    referrer: document.referrer
+  };
+
+  try {
+    await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(lead)
+    });
+
+    window.location.href = "thankyoupage.html";
+
+  } catch (err) {
+    error.textContent = "Submission failed. Please try again.";
+    error.style.display = "block";
+    button.disabled = false;
+    button.textContent = "GET SEAT →";
+    console.error(err);
   }
-
-  document.getElementById("formError").style.display = "none";
-
-  window.location.href = "thankyoupage.html";
 });
 </script>
-
 </body>
 </html>
