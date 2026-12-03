@@ -1,12 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8MTJSMK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<head>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // 1. UTM اور Google Ads Click IDs (First-Touch & Last-Touch) محفوظ کریں
+    (function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid"];
+      let hasParams = false;
+      const currentTouch = {};
+
+      keys.forEach(k => {
+        const val = urlParams.get(k);
+        if (val) {
+          currentTouch[k] = val;
+          hasParams = true;
+        }
+      });
+
+      if (hasParams) {
+        if (!localStorage.getItem("dm_uae_first_touch")) {
+          localStorage.setItem("dm_uae_first_touch", JSON.stringify(currentTouch));
+        }
+        sessionStorage.setItem("dm_uae_last_touch", JSON.stringify(currentTouch));
+      } else if (!localStorage.getItem("dm_uae_first_touch")) {
+        localStorage.setItem("dm_uae_first_touch", JSON.stringify({ source: "direct", medium: "none" }));
+      }
+
+      if (!sessionStorage.getItem("dm_uae_landing_page")) {
+        sessionStorage.setItem("dm_uae_landing_page", window.location.href);
+        sessionStorage.setItem("dm_uae_referrer", document.referrer || "direct");
+      }
+    })();
+  </script>
+
+  <!-- Google Tag Manager (GTM-N8MTJSMK) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://googletagmanager.com;
+  })(window,document,'script','dataLayer','GTM-N8MTJSMK');</script>
+  <!-- End Google Tag Manager -->
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Digital Marketing UAE | Performance Marketing Agency</title>
@@ -373,5 +418,66 @@ fetch(FORM_ENDPOINT, {
   console.error(error);
 });
 });</script>
+<script>
+  const APPS_SCRIPT_URL = "YAHAN_APNA_APPS_SCRIPT_URL_DALEIN";
+
+  async function handleLeadSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+
+    const serviceVal = form.querySelector('select, [name="service"]')?.value || "";
+    const nameVal = form.querySelector('input[type="text"], [name="name"]')?.value || "";
+    const emailVal = form.querySelector('input[type="email"], [name="email"]')?.value || "";
+
+    const phoneInputs = form.querySelectorAll('input[type="tel"], [name="phone"], [name="whatsapp"]');
+    const phoneVal = phoneInputs.length > 1 
+      ? (phoneInputs[1].value.trim() || phoneInputs[0].value.trim()) 
+      : (phoneInputs[0]?.value.trim() || "");
+
+    const firstTouch = JSON.parse(localStorage.getItem("dm_uae_first_touch") || "{}");
+    const lastTouch = JSON.parse(sessionStorage.getItem("dm_uae_last_touch") || JSON.stringify(firstTouch));
+
+    const payload = {
+      name: nameVal.trim(),
+      email: emailVal.trim(),
+      phone: phoneVal,
+      service: serviceVal.trim(),
+      message: form.querySelector('textarea')?.value.trim() || "",
+      website: form.querySelector('[name="website"]')?.value || "",
+      first_touch: firstTouch,
+      last_touch: lastTouch,
+      landing_page: sessionStorage.getItem("dm_uae_landing_page") || window.location.href,
+      referrer: sessionStorage.getItem("dm_uae_referrer") || document.referrer || "",
+      device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop"
+    };
+
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+
+      if (result.success) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "lead_form_submitted",
+          lead_service: payload.service,
+          user_data: {
+            email: payload.email,
+            phone_number: payload.phone
+          }
+        });
+      }
+    } catch (err) {
+      console.error("Error:", err);
+    }
+  }
+
+  document.querySelectorAll("form").forEach(f => {
+    f.addEventListener("submit", handleLeadSubmit);
+  });
+</script>
+
 </body>
 </html>
